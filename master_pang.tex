@@ -1,6 +1,6 @@
 \documentclass[UTF8,AutoFakeBold]{szu-master}
 \renewcommand{\titleCN}{基于XXX研究}	% 替换此处为学位论文中文标题
-\renewcommand{\titleEN}{The Research Base on XXXX} % 替换此处为学位论文中文标题
+\renewcommand{\titleEN}{The Research Base on XXXX} % 替换此处为学位论文英文标题
 
 % 文本
 \usepackage{ctex}
@@ -85,6 +85,7 @@
 \newtheorem{lemma}[theorem]{引理}
 \newtheorem{corollary}[theorem]{推论}
 \newtheorem{proposition}{命题}[]
+\renewcommand{\proofname}{证明}
 
 
 % 重新调整参考文献项目之间的行距
@@ -123,17 +124,25 @@
 
 \titleformat{\subsection}{\zihao{-3}\heiti\bfseries\sectionef}{\thesubsection}{1em}{}
 
-\titleformat{\subsubsection}{\zihao{4}\bfseries\fontspec{songti-Bold.otf}}{\thesubsubsection}{1em}{}
+\titleformat{\subsubsection}{\zihao{4}\bfseries\sectionef}{\thesubsubsection}{1em}{}
 
 
 % 定义目录标题样式
-\titlecontents{section}[0em]{\bfseries\fontspec{songti-Bold.otf}\zihao{-4}}{\contentspush{\thecontentslabel\hspace{1em}}}{}{\titlerule*[0.4pc]{.}\contentspage\vspace{1.6pt}}%
+\titlecontents{section}[0em]
+{\zihao{-4}\bfseries\CJKfamily{zhsong}\fontspec{Times New Roman}}
+{\contentspush{\thecontentslabel\hspace{1em}}}{}{\titlerule*[0.4pc]{.}\contentspage\vspace{1.6pt}}%
 
 %\titlecontents{section}[0em]{\bfseries\zihao{-4}}{\contentspush{\thecontentslabel\hspace{1em}}}{}{\titlerule*[0.4pc]{.}\contentspage\vspace{1.6pt}}%
 
-\titlecontents{subsection}[1em]{\fontspec{simsun.ttc}\zihao{-4}}{{\thecontentslabel}\hspace{1em}}{}{\titlerule*[0.4pc]{.}\contentspage\vspace{1.6pt}}
+\titlecontents{subsection}[1em]
+{\zihao{-4}\CJKfamily{zhsong}\fontspec{Times New Roman}}
+{{\thecontentslabel}\hspace{1em}}
+{}{\titlerule*[0.4pc]{.}\contentspage\vspace{1.6pt}}
 
-\titlecontents{subsubsection}[1.8em]{\fontspec{simsun.ttc}\zihao{-4}}{\thecontentslabel\hspace{1em}}{}{\titlerule*[0.4pc]{.}\contentspage\vspace{1.6pt}}
+\titlecontents{subsubsection}[1.8em]
+{\zihao{-4}\CJKfamily{zhsong}\fontspec{Times New Roman}}
+{\thecontentslabel\hspace{1em}}
+{}{\titlerule*[0.4pc]{.}\contentspage\vspace{1.6pt}}
 
 
 
@@ -222,9 +231,15 @@
 \fancyhead[C]{\songti\zihao{5}{参考文献}}
 \fancyfoot[C]{\songti\zihao{5}{\thepage}}
 
+% \begin{spacing}{1.8}
+% 	\bibliographystyle{gbt7714-2005} 
+% 	\bibliography{ref_paper}
+% \end{spacing}
 \begin{spacing}{1.8}
-	\bibliographystyle{gbt7714-2005} 
-	\vspace*{-1\baselineskip}
+    \sloppy
+    \interlinepenalty=10000 %禁止在参考文献内的两行之间分页
+	\bibliographystyle{gbt7714-2005}
+    \vspace*{-1\baselineskip}
 	\bibliography{ref_paper}
 \end{spacing}
 
@@ -252,9 +267,5 @@
 % 添加答辩决议书页面
 %\clearpage
 %\includepdf[pages={1,2}]{chapter/decision.pdf}
-
-%当需要在论文末尾插入相关的文件，可以生成pdf文件格式进行附加，附加一页就是1，多页就是1，2，3
-%\includepdf[pages={1}]{chapter/comment.pdf}
-%\includepdf[pages={1}]{chapter/decision.pdf}
 
 \end{document}
